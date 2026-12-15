@@ -60,7 +60,6 @@ const bookAppointment = async (req, res) => {
     }
 }
 
-
 const createStripeSession = async (appointment) => {
   const fee = Number(appointment.amount);
 
@@ -106,7 +105,6 @@ const createStripeSession = async (appointment) => {
     }
   );
 };
-
 
 const bookStripeAppointment = async (req, res) => {
     try {
