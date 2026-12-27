@@ -92,7 +92,7 @@ const Detail = () => {
       if (authState === 'authenticated' && method === 'cod') {
         const response = await axiosInstance.post(`/api/v1/user/bookappointment`, { id, slotDate, slotTime, paymentMethod });
         if (response.data.success) {
-          toast.success(response.data.message);
+          toast.success(response.data.message || "Appointment booked successfully");
           userAppointments();
           setTimeout(() => {
             navigate('/appointment')

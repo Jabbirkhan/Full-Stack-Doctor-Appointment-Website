@@ -22,6 +22,8 @@ const Verify = lazy(() => import('./pages/verify'));
 const PrivacyPolicy = lazy(() => import('./pages/privacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/termsOfService'));
 const NotFound = lazy(() => import('./pages/notFound'));
+const PaymentSuccess = lazy(() => import('./pages/paymentSuccess'));
+const PaymentFailed = lazy(() => import('./pages/paymentFailed'));
 
 const App = () => {
 
@@ -54,6 +56,8 @@ const App = () => {
             <Route path='/login' element={authState !== 'authenticated' ? <Login /> : <Navigate to='/' replace />} />
             <Route path='/verify-email' element={<VerifyUserEmail/>} />
             <Route path='/user-forget-password' element={<UserForgetPassword/>} />
+            <Route path='/payment-success' element={<PaymentSuccess />} />
+            <Route path='/payment-failed' element={<PaymentFailed />} />
             <Route path='/privacy-policy' element={<PrivacyPolicy />} />
             <Route path='/terms-of-service' element={<TermsOfService />} />
             <Route path='*' element={<NotFound />} />

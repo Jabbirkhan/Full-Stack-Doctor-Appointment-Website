@@ -172,9 +172,8 @@ const doctorLogin = async (req, res) => {
 
         const option = {
             httpOnly: true,
-            // secure: process.env.NODE_ENV === "production", // Set secure flag in production
-            secure: false, // Set secure flag in production
-            sameSite: "lax", // Prevent CSRF attacks
+            secure: true, // Set secure flag in production
+            sameSite: "none", // Prevent CSRF attacks
             maxAge: 24 * 60 * 60 * 1000 // 1 day
         }
 
@@ -190,8 +189,8 @@ const doctorLogout = async (req, res) => {
     try {
         res.clearCookie("doctorToken", {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax"
+            secure: true,
+            sameSite: "none"
         });
         return res.status(200).json({ success: true, message: "Logout successful" });
     } catch (error) {

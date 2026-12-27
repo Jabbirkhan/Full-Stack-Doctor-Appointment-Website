@@ -71,8 +71,8 @@ const adminLogin = async (req, res) =>{
 
         const options = {
             httpOnly: true,
-            secure: process.env.NODE_ENV === "production", // Set secure flag in production
-            sameSite: "lax", // Prevent CSRF attacks
+            secure: true,
+            sameSite: "none",
             maxAge: 24 * 60 * 60 * 1000 // 1 day
         }
 
@@ -96,8 +96,8 @@ const logoutAdmin = (req, res) => {
     try {
         res.clearCookie("doctorAdminToken", {
             httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax"
+            secure: true,
+            sameSite: "none"
         });
         return res.status(200).json({success: true, message: "Admin logged out successfully"});
     } catch (error) {
