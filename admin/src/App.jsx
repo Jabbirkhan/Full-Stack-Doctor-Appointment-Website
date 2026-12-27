@@ -8,8 +8,6 @@ import ErrorFallBack from "./components/errorBoundary";
 import PreLogin from './pages/preLogin';
 import Home from './pages/home';
 import DoctorHome from './pages/doctorPages/doctorHome';
-import AdminForgetPassword from './pages/adminForgetPassword';
-import DoctorForgetPassword from './pages/doctorPages/doctorForgetPassword';
 
 const AdminLogin = lazy(() => import('./pages/adminLogin'));
 const DoctorLogin = lazy(() => import('./pages/doctorPages/doctorLogin'));
@@ -17,8 +15,10 @@ const AddDoctor = lazy(() => import('./pages/addDoctor'));
 const Doctors = lazy(() => import('./pages/doctors'));
 const Appointments = lazy(() => import('./pages/appointments'));
 const DoctorProfile = lazy(() => import('./pages/doctorPages/doctorProfile'));
-const DoctorAppointments = lazy(() => import('./pages/doctorPages/doctorappointments'));
+const DoctorAppointments = lazy(() => import('./pages/doctorPages/doctorAppointments'));
 const NotFound = lazy(() => import('./pages/notFound'));
+const AdminForgetPassword = lazy(() => import('./pages/adminForgetPassword'));
+const DoctorForgetPassword = lazy(() => import('./pages/doctorPages/doctorForgetPassword'));
 
 const App = () => {
 
