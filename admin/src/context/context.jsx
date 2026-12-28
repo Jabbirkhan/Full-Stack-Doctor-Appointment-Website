@@ -113,7 +113,7 @@ const ContextProvider = (props) => {
         auth, setAuth,
         doctorProfile, appointments,
         doctorAppointments, fetchDoctorAppointments,
-    }), [auth, doctorAppointments, doctorProfile]);
+    }), [auth, doctorAppointments, doctorProfile, appointments]);
 
     return (
         <>
