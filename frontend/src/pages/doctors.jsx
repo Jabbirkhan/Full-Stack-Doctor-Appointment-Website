@@ -23,7 +23,7 @@ const Doctors = () => {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [doctors, setDoctors] = useState([]);
-  const [totalDoctors, setTotalDoctors] = useState([]);
+  const [totalDoctors, setTotalDoctors] = useState(0);
   const [specialities, setSpecialities] = useState([]);
 
   const handleSearch = useMemo(() =>
@@ -169,15 +169,14 @@ const Doctors = () => {
   }
 
   if (doctors.length === 0) {
-    return <Loader />
-    // return (
-    //   <div className='w-full h-screen flex justify-center items-center'>
-    //     <div className='flex flex-col'>
-    //       <h2 className='mb-5'>Doctors are not found</h2>
-    //       <Link to='/' className='text-center px-2 py-3 bg-blue-600 rounded-md text-white hover:bg-blue-500 transition-all duration-300'>Home</Link>
-    //     </div>
-    //   </div>
-    // );
+    return (
+      <div className='w-full h-screen flex justify-center items-center'>
+        <div className='flex flex-col'>
+          <h2 className='mb-5'>Doctors are not found</h2>
+          <Link to='/' className='text-center px-2 py-3 bg-blue-600 rounded-md text-white hover:bg-blue-500 transition-all duration-300'>Home</Link>
+        </div>
+      </div>
+    );
   }
 
   if (loading) {
