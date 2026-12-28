@@ -117,11 +117,11 @@ const Doctors = () => {
   // }, [doctors]);
 
   const [loading, setLoading] = useState(false);
-  
+
   const fetchDoctors = async (page) => {
     try {
       setLoading(true);
-      
+
       const params = new URLSearchParams();
 
       params.append('page', page);
@@ -168,34 +168,6 @@ const Doctors = () => {
     window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
   }
 
-  if (doctors.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20">
-      <h2 className="text-2xl font-semibold text-gray-700">
-        No Doctors Found
-      </h2>
-
-      <p className="text-gray-500 mt-2">
-        No doctors match your selected filters.
-      </p>
-
-      <button
-        onClick={() => {
-          setCategory([]);
-          setExperience('');
-          setSortBy('Relevant');
-          setSearchTerm('');
-          setSearchInput('');
-          setPage(1);
-        }}
-        className="mt-5 px-5 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-500 transition-all duration-300"
-      >
-        Clear Filters
-      </button>
-    </div>
-    );
-  }
-
   if (loading) {
     return <Loader />
   }
@@ -213,9 +185,9 @@ const Doctors = () => {
             <input type="text"
               value={searchInput}
               onChange={(e) => {
-              handleSearch(e.target.value);
-              setSearchInput(e.target.value);
-            }} className='px-4 py-2 border border-gray-500 rounded-md outline-none' placeholder='Search by doctor name...' />
+                handleSearch(e.target.value);
+                setSearchInput(e.target.value);
+              }} className='px-4 py-2 border border-gray-500 rounded-md outline-none' placeholder='Search by doctor name...' />
           </div>
         </div>
 
@@ -252,7 +224,7 @@ const Doctors = () => {
                 value={sortBy}
                 onChange={(e) => {
                   setSortBy(e.target.value);
-              }} className='border border-gray-300 px-5 py-2 rounded-md outline-none'>
+                }} className='border border-gray-300 px-5 py-2 rounded-md outline-none'>
                 <option value="Relevant" >Sort by: Relevant</option>
                 <option value="High-Low">Sort by: High to Low</option>
                 <option value="Low-High">Sort by: Low to High</option>
@@ -262,37 +234,83 @@ const Doctors = () => {
           </div>
 
           <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {doctors.filter((doc) => doc.available === true).map((doc, i) => (
-              <Link to={`/doctor/${doc._id}`} key={i} onClick={scrollToTop} className="bg-white rounded-2xl shadow overflow-hidden">
 
-                <div className="h-56 relative">
-                  <img src={doc.image} className="w-full h-full object-cover" alt={doc.name} />
-                  <span className="absolute top-3 right-3 text-xs px-3 py-1 rounded-full bg-green-100 text-green-600">
-                    {doc.available === true ? "Available" : "Unavailable"}
-                  </span>
-                </div>
+            <div className="flex-1">
 
-                <div className="p-5">
-                  <h3 className="font-bold text-lg line-clamp-1">{doc.name}</h3>
-                  <span className="text-sm text-purple-600">{doc.speciality}</span>
+              {doctors.filter((doc) => doc.available === true).length === 0 ? (
 
-                  <div className="flex justify-between items-center mt-2">
-                    <div>
-                      <p className="text-xs text-gray-400">Fee</p>
-                      <p className="font-bold">{currency}{doc.fees}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-400">Experience</p>
-                      <p className="font-bold">{doc.experience} Years</p>
-                    </div>
-                  </div>
-                  <button className="w-full bg-linear-to-r from-purple-600 to-cyan-500 text-white hover:bg-linear-to-r hover:from-purple-700 hover:to-cyan-600 cursor-pointer px-4 py-1.5 rounded-md mt-2">
-                    Book Visit
+                <div className="flex flex-col items-center justify-center py-20">
+
+                  <h2 className="text-2xl font-semibold text-gray-700">
+                    No Doctors Found
+                  </h2>
+
+                  <p className="text-gray-500 mt-2">
+                    No doctors match your selected filters.
+                  </p>
+
+                  <button
+                    onClick={() => {
+                      setCategory([]);
+                      setExperience('');
+                      setSortBy('Relevant');
+                      setSearchTerm('');
+                      setSearchInput('');
+                      setPage(1);
+                    }}
+                    className="mt-5 px-5 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-500 transition-all duration-300"
+                  >
+                    Clear Filters
                   </button>
+
                 </div>
 
-              </Link>
-            ))}
+              ) : (
+
+                <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+                  {doctors.filter((doc) => doc.available === true).map((doc) => (
+
+                    <Link
+                      to={`/doctor/${doc._id}`}
+                      key={doc._id}
+                      onClick={scrollToTop}
+                      className="bg-white rounded-2xl shadow overflow-hidden"
+                    >
+                      <div className="h-56 relative">
+                        <img src={doc.image} className="w-full h-full object-cover" alt={doc.name} />
+                        <span className="absolute top-3 right-3 text-xs px-3 py-1 rounded-full bg-green-100 text-green-600">
+                          {doc.available === true ? "Available" : "Unavailable"}
+                        </span>
+                      </div>
+
+                      <div className="p-5">
+                        <h3 className="font-bold text-lg line-clamp-1">{doc.name}</h3>
+                        <span className="text-sm text-purple-600">{doc.speciality}</span>
+
+                        <div className="flex justify-between items-center mt-2">
+                          <div>
+                            <p className="text-xs text-gray-400">Fee</p>
+                            <p className="font-bold">{currency}{doc.fees}</p>
+                          </div>
+                          <div>
+                            <p className="text-xs text-gray-400">Experience</p>
+                            <p className="font-bold">{doc.experience} Years</p>
+                          </div>
+                        </div>
+                        <button className="w-full bg-linear-to-r from-purple-600 to-cyan-500 text-white hover:bg-linear-to-r hover:from-purple-700 hover:to-cyan-600 cursor-pointer px-4 py-1.5 rounded-md mt-2">
+                          Book Visit
+                        </button>
+                      </div>
+                    </Link>
+
+                  ))}
+
+                </div>
+
+              )}
+
+            </div>
           </div>
 
         </div>
