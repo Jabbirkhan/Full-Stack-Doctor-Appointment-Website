@@ -170,7 +170,7 @@ const DoctorAppointments = () => {
                     </td>
 
                     <td className="p-4">
-                      {appointment.isCompleted ? (
+                      {appointment.isCompleted || appointment.payment === true ? (
                         <span className="text-green-600 font-medium">
                           Paid
                         </span>
