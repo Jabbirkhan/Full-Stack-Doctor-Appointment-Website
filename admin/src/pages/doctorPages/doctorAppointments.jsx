@@ -11,15 +11,17 @@ const DoctorAppointments = () => {
   const [newStatus, setNewStatus] = useState("");
   const [selectedAppointmentId, setSelectedAppointmentId] = useState(null);
 
-  const handleSelectChange = (id, value) => {
+  const handleSelectChange = async (id, value) => {
     setSelectedAppointmentId(id);
     setNewStatus(value);
+
+    await updateStatus(id, value);
   };
 
   const totalAppointments = doctorAppointments.length;
 
   const completedAppointments = doctorAppointments.filter(
-    (item) => item.isCompleted
+    (item) => item.isCompleted || item.payment === true
   ).length;
 
   const pendingAppointments = doctorAppointments.filter(
@@ -28,17 +30,18 @@ const DoctorAppointments = () => {
 
   const totalRevenue = doctorAppointments.filter((item) => item.payment).reduce((sum, item) => sum + item.amount, 0);
 
-  const updateStatus = async () => {
+  const updateStatus = async (id, status) => {
     try {
-      if (auth.status !== 'authenticated' && auth.role !== 'doctor') {
-        return navigate('/login');
+      if (auth.status !== 'authenticated' || auth.role !== 'doctor') {
+        return;
       }
 
-      if (!selectedAppointmentId || !newStatus) return;
+      const response = await axiosInstance.patch(`/api/v1/doctor/change-status/${id}`,
+        { status }
+      );
 
-      const response = await axiosInstance.patch(`/api/v1/doctor/change-status/${selectedAppointmentId}`, { status: newStatus });
       if (response.data.success) {
-        toast.success(response.data.message);
+        toast.success(response.data.message || "Appointment status updated successfully");
         fetchDoctorAppointments();
         setSelectedAppointmentId(null);
         setNewStatus("");
@@ -46,7 +49,7 @@ const DoctorAppointments = () => {
     } catch (error) {
       toast.error(error.response?.data?.message);
     }
-  }
+  };
 
   return (
     <div className="bg-gray-50 min-h-screen">
@@ -183,29 +186,21 @@ const DoctorAppointments = () => {
 
                     <td className="p-4">
                       <select
-                        value={selectedAppointmentId === appointment._id ? newStatus : appointment.status}
+                        value={appointment.status}
                         onChange={(e) => handleSelectChange(appointment._id, e.target.value)}
-                        className={` 
-                          ${appointment.status === 'Confirmed' ? 'bg-green-200' :
+                        className={`
+                            ${appointment.status === 'Confirmed' ? 'bg-green-200' :
                             appointment.status === 'Cancelled' ? 'bg-red-200' :
-                              appointment.status === 'Completed' ? 'bg-purple-200' : 'bg-gray-200'} 
-                            rounded-xl px-4 py-3 outline-none border focus:border focus:border-violet-500
-                        `}
+                            appointment.status === 'Completed' ? 'bg-purple-200' : 'bg-gray-200'}
+                            rounded-xl px-4 py-3 outline-none border focus:border-violet-500
+                          `}
                         disabled={appointment.isCompleted || appointment.cancelled}
                       >
-                        <option value="Pending" className="bg-gray-100">Pendind</option>
-                        <option value="Confirmed" className="bg-green-100">Confirmed</option>
-                        <option value="Cancelled" className="bg-red-100">Cancelled</option>
-                        <option value="Completed" className="bg-purple-100">Completed</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Cancelled">Cancelled</option>
+                        <option value="Completed">Completed</option>
                       </select>
-                      {selectedAppointmentId && newStatus && (
-                        <button
-                          onClick={updateStatus}
-                          className="ml-2 px-3 py-2 bg-violet-600 text-white rounded-lg hover:bg-violet-700 transition-all duration-300 cursor-pointer"
-                        >
-                          Update
-                        </button>
-                      )}
                     </td>
                   </tr>
                 ))}
