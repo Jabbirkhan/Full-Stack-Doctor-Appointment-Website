@@ -24,7 +24,7 @@ const Verify = () => {
         return;
       }
 
-      if (canceled === "true" || !orderId) {
+      if (canceled === "true" || !appointmentId) {
         navigate("/payment-failed");
         return;
       }
